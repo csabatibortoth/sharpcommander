@@ -14,7 +14,7 @@ It started as a school project. It now runs on .NET 10, works with both local fo
   - Copying a folder into itself is refused. A failed or cancelled copy removes its half-written target.
 - **Search.** Finds names below the active panel's folder. `*` and `?` work as wildcards; plain text matches anywhere in the name.
 - **Archives.** Compress files and folders into a `.zip`. Extract `.zip` and `.gz` files. Archives that try to write outside the target folder are refused.
-- **FTP.** Uses [FluentFTP](https://github.com/robinrodricks/FluentFTP), with plain FTP, Explicit TLS or automatic encryption. Saved connections are kept without passwords.
+- **FTP.** Uses [FluentFTP](https://github.com/robinrodricks/FluentFTP). New connections use **Explicit TLS** (FTPS) by default; Implicit TLS is available too. Plain, unencrypted FTP has to be chosen on purpose and confirmed every time you connect. A failed TLS negotiation is never retried in plain text. Saved connections are kept without passwords.
 - **Built-in text editor.** New, open, save, print, undo/redo and the clipboard commands. It keeps the file's encoding and line endings.
 - **Windows clipboard.** Cut, Copy and Paste use the Windows clipboard, so they work together with Explorer.
 - **Languages.** Hungarian and English. The UI follows the Windows language by default and can be switched live in the *Nyelv / Language* menu.
@@ -62,6 +62,8 @@ src/sharpcommander/
 ├── ProcessForm.cs           progress window
 ├── AppSettings.cs           settings.json handling
 └── Resources/, icons/       images and icons
+
+src/sharpcommander.tests/    tests of the parts that need neither Windows nor a server (xUnit, net10.0: `dotnet test` runs on Windows and Linux)
 ```
 
 ## Adding a language
@@ -75,7 +77,7 @@ Control texts are matched by name (`FormClass.controlName`, with `Common.*` as a
 
 - If one file fails, the whole operation stops with a message; there is no "skip and continue".
 - Opening a file on an FTP server edits a temporary local copy; changes are not uploaded back.
-- With *Automatic* FTP encryption, the app falls back to plain FTP if the server offers no TLS, which sends the password unencrypted. Choose *Explicit TLS* to prevent this.
+- Plain FTP ("None") sends the user name, the password and every file unencrypted. It asks for a confirmation each time. Connections saved by versions before 0.2.0.158 with *Automatic* encryption (TLS if offered, plain otherwise) are now used as Explicit TLS: a server without TLS is refused, and nothing is sent in plain text.
 - The update check is disabled.
 
 ## Authors

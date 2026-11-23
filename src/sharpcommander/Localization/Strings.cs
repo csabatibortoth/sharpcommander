@@ -47,11 +47,12 @@ internal static class Strings
     public static string NoSearchResults(string pattern) => Localizer.Format("Msg.NoSearchResults", pattern);
     public static string ClipboardLocalOnly => Localizer.Get("Msg.ClipboardLocalOnly");
 
-    public static string FtpSecurityAuto => Localizer.Get("Ftp.SecurityAuto");
     public static string FtpSecurityNone => Localizer.Get("Ftp.SecurityNone");
     public static string FtpSecurityExplicit => Localizer.Get("Ftp.SecurityExplicit");
     public static string FtpSecurityImplicit => Localizer.Get("Ftp.SecurityImplicit");
     public static string FtpHostRequired => Localizer.Get("Ftp.HostRequired");
+    public static string FtpPlainWarning(string host) => Localizer.Format("Ftp.PlainWarning", host);
+    public static string FtpTlsRefused => Localizer.Get("Ftp.TlsRefused");
     public static string FtpUntrustedCertificate(string details) => Localizer.Format("Ftp.UntrustedCertificate", details);
 
     public static string EditorTitle(string document) => Localizer.Format("Editor.Title", document);

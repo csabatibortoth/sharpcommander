@@ -1,37 +1,9 @@
 using System.Net.Security;
 using FluentFTP;
 using FluentFTP.Client.BaseClient;
+using FluentFTP.Exceptions;
 
 namespace sharpcommander.FileSystems;
-
-/// <summary>How the connection to an FTP server is protected.</summary>
-internal enum FtpSecurity
-{
-    /// <summary>Use TLS when the server offers it, plain FTP otherwise.</summary>
-    Auto,
-
-    /// <summary>Plain, unencrypted FTP.</summary>
-    None,
-
-    /// <summary>FTPS: TLS requested on the normal FTP port.</summary>
-    Explicit,
-
-    /// <summary>FTPS: TLS from the first byte (usually port 990).</summary>
-    Implicit,
-}
-
-/// <summary>A saved FTP connection. The password is deliberately not part of it.</summary>
-internal sealed record FtpConnectionInfo(string Host, int Port, string User, FtpSecurity Security)
-{
-    public const int DefaultPort = 21;
-
-    public override string ToString() => $"{User}@{Host}" + (Port == DefaultPort ? "" : $":{Port}");
-
-    public bool IsSameServer(FtpConnectionInfo other) =>
-        Port == other.Port
-        && string.Equals(Host, other.Host, StringComparison.OrdinalIgnoreCase)
-        && string.Equals(User, other.User, StringComparison.Ordinal);
-}
 
 /// <summary>An FTP / FTPS server. One instance owns one connection.</summary>
 internal sealed class FtpFileSystem : IFileSystem
@@ -55,13 +27,8 @@ internal sealed class FtpFileSystem : IFileSystem
 
         var config = new FtpConfig
         {
-            EncryptionMode = connection.Security switch
-            {
-                FtpSecurity.None => FtpEncryptionMode.None,
-                FtpSecurity.Explicit => FtpEncryptionMode.Explicit,
-                FtpSecurity.Implicit => FtpEncryptionMode.Implicit,
-                _ => FtpEncryptionMode.Auto,
-            },
+            // Never FtpEncryptionMode.Auto: it goes on in plain text when TLS fails.
+            EncryptionMode = FtpSecurityPolicy.ModeFor(connection.Security),
             ConnectTimeout = TimeoutMilliseconds,
             ReadTimeout = TimeoutMilliseconds,
             DataConnectionConnectTimeout = TimeoutMilliseconds,
@@ -81,6 +48,13 @@ internal sealed class FtpFileSystem : IFileSystem
         lock (gate)
         {
             client.Connect();
+            // The login is done by now. If TLS was asked for and the control connection is not encrypted, stop before
+            // a single file or listing travels over it.
+            if (!FtpSecurityPolicy.IsPlain(Connection.Security) && !client.IsEncrypted)
+            {
+                client.Disconnect();
+                throw new FtpSecurityNotAvailableException("The connection is not encrypted.");
+            }
             HomePath = client.GetWorkingDirectory() is { Length: > 0 } home ? home : "/";
         }
     }

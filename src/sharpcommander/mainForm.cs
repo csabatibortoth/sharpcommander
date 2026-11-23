@@ -518,7 +518,11 @@ public partial class mainForm : Form, ILocalizable
         }
         catch (Exception ex) when (FileSystemErrors.IsExpected(ex))
         {
-            MessageBox.Show(this, FileSystemErrors.Describe(ex), dialog.Connection.Host, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            // A refused or failed TLS negotiation is not retried in plain text: say so, and how to choose it on purpose
+            string hint = !FtpSecurityPolicy.IsPlain(dialog.Connection.Security) && FileSystemErrors.IsTlsFailure(ex)
+                ? $"{Environment.NewLine}{Environment.NewLine}{Strings.FtpTlsRefused}"
+                : "";
+            MessageBox.Show(this, FileSystemErrors.Describe(ex) + hint, dialog.Connection.Host, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
         finally
         {

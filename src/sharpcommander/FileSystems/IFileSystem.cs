@@ -73,6 +73,10 @@ internal static class FileSystemErrors
         or AuthenticationException
         or InvalidDataException;
 
+    /// <summary>The server has no TLS, or the TLS handshake failed (as opposed to a wrong password or a lost connection).</summary>
+    public static bool IsTlsFailure(Exception ex) => ex is FtpSecurityNotAvailableException or AuthenticationException
+        || ex.InnerException is { } inner && IsTlsFailure(inner);
+
     /// <summary>The most specific message of an exception chain (FluentFTP wraps the server's reply).</summary>
     public static string Describe(Exception ex)
     {

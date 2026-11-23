@@ -136,11 +136,14 @@
   <data name="FtpConnectDialog.securityLbl" xml:space="preserve"><value>Encryption:</value></data>
   <data name="FtpConnectDialog.saveCheck" xml:space="preserve"><value>Save connection (without password)</value></data>
   <data name="FtpConnectDialog.connectBtn" xml:space="preserve"><value>Connect</value></data>
-  <data name="Ftp.SecurityAuto" xml:space="preserve"><value>Automatic (TLS if available)</value></data>
-  <data name="Ftp.SecurityNone" xml:space="preserve"><value>None (plain FTP)</value></data>
-  <data name="Ftp.SecurityExplicit" xml:space="preserve"><value>Explicit TLS (FTPS)</value></data>
+  <data name="Ftp.SecurityNone" xml:space="preserve"><value>None (plain FTP, NOT encrypted)</value></data>
+  <data name="Ftp.SecurityExplicit" xml:space="preserve"><value>Explicit TLS (FTPS, recommended)</value></data>
   <data name="Ftp.SecurityImplicit" xml:space="preserve"><value>Implicit TLS (FTPS)</value></data>
   <data name="Ftp.HostRequired" xml:space="preserve"><value>Enter the server address!</value></data>
+  <data name="Ftp.PlainWarning" xml:space="preserve"><value>You are about to connect to {0} WITHOUT encryption: the user name, the password and every file can be read by anybody on the network.
+
+Connect without encryption anyway?</value></data>
+  <data name="Ftp.TlsRefused" xml:space="preserve"><value>The connection could not be encrypted, and nothing was sent unencrypted. If the server does not support TLS and you accept the risk, choose "None (plain FTP)" and confirm the warning.</value></data>
   <data name="Ftp.UntrustedCertificate" xml:space="preserve"><value>The server's certificate could not be verified:
 {0}
 

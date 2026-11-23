@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests of the parts of Sharp Commander that need neither Windows nor a server: they link the plain source files, so they
+       build and run on Windows and Linux alike (the application itself is net10.0-windows and Windows Forms). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>sharpcommander.tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\sharpcommander\FileSystems\FtpConnectionInfo.cs" Link="linked\FtpConnectionInfo.cs" />
+    <Compile Include="..\sharpcommander\FileSystems\FtpSecurityPolicy.cs" Link="linked\FtpSecurityPolicy.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentFTP" Version="55.1.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />
+    <PackageReference Include="xunit" Version="2.*" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.*" />
+  </ItemGroup>
+
+</Project>

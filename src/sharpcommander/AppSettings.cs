@@ -34,6 +34,7 @@ internal sealed class AppSettings
     /// <summary>Puts <paramref name="connection"/> at the top of the saved connections.</summary>
     public void RememberFtpConnection(FtpConnectionInfo connection)
     {
+        connection = FtpSecurityPolicy.Normalize(connection);
         FtpConnections.RemoveAll(connection.IsSameServer);
         FtpConnections.Insert(0, connection);
         Save();
@@ -56,7 +57,10 @@ internal sealed class AppSettings
     {
         try
         {
-            return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath), JsonOptions) ?? new AppSettings();
+            var loaded = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath), JsonOptions) ?? new AppSettings();
+            // Earlier versions saved "Auto" (TLS if offered, plain otherwise); it is read as Explicit TLS now
+            loaded.FtpConnections = [.. loaded.FtpConnections.Select(FtpSecurityPolicy.Normalize)];
+            return loaded;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {

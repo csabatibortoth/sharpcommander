@@ -145,11 +145,14 @@
   <data name="FtpConnectDialog.securityLbl" xml:space="preserve"><value>Titkosítás:</value></data>
   <data name="FtpConnectDialog.saveCheck" xml:space="preserve"><value>Kapcsolat mentése (jelszó nélkül)</value></data>
   <data name="FtpConnectDialog.connectBtn" xml:space="preserve"><value>Kapcsolódás</value></data>
-  <data name="Ftp.SecurityAuto" xml:space="preserve"><value>Automatikus (TLS, ha elérhető)</value></data>
-  <data name="Ftp.SecurityNone" xml:space="preserve"><value>Nincs (sima FTP)</value></data>
-  <data name="Ftp.SecurityExplicit" xml:space="preserve"><value>Explicit TLS (FTPS)</value></data>
+  <data name="Ftp.SecurityNone" xml:space="preserve"><value>Nincs (sima FTP, NEM titkosított)</value></data>
+  <data name="Ftp.SecurityExplicit" xml:space="preserve"><value>Explicit TLS (FTPS, ajánlott)</value></data>
   <data name="Ftp.SecurityImplicit" xml:space="preserve"><value>Implicit TLS (FTPS)</value></data>
   <data name="Ftp.HostRequired" xml:space="preserve"><value>Adja meg a kiszolgáló címét!</value></data>
+  <data name="Ftp.PlainWarning" xml:space="preserve"><value>A(z) {0} kiszolgálóval titkosítás NÉLKÜL kapcsolódna: a felhasználónevet, a jelszót és minden fájlt a hálózaton bárki elolvashat.
+
+Mégis titkosítatlanul kapcsolódik?</value></data>
+  <data name="Ftp.TlsRefused" xml:space="preserve"><value>A kapcsolat nem jött létre titkosítva, és semmi nem ment el titkosítatlanul. Ha a kiszolgáló nem támogat TLS-t, és vállalja a kockázatot, válassza a "Nincs (sima FTP)" lehetőséget, és hagyja jóvá a figyelmeztetést.</value></data>
   <data name="Ftp.UntrustedCertificate" xml:space="preserve"><value>A kiszolgáló tanúsítványa nem ellenőrizhető:
 {0}
 

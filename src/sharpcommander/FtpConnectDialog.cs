@@ -19,12 +19,12 @@ public partial class FtpConnectDialog : Form
         InitializeComponent();
         Localizer.Localize(this);
 
+        // The secure choices first; plain FTP is the last one, and asks for a confirmation every time it is used.
         securityCombo.Items.AddRange(
         [
-            new SecurityChoice(FtpSecurity.Auto, Strings.FtpSecurityAuto),
-            new SecurityChoice(FtpSecurity.None, Strings.FtpSecurityNone),
             new SecurityChoice(FtpSecurity.Explicit, Strings.FtpSecurityExplicit),
             new SecurityChoice(FtpSecurity.Implicit, Strings.FtpSecurityImplicit),
+            new SecurityChoice(FtpSecurity.None, Strings.FtpSecurityNone),
         ]);
         securityCombo.SelectedIndex = 0;
 
@@ -38,7 +38,7 @@ public partial class FtpConnectDialog : Form
 
     /// <summary>The connection that was entered. Valid after the dialog returned OK.</summary>
     internal FtpConnectionInfo Connection { get; private set; } =
-        new("", FtpConnectionInfo.DefaultPort, AnonymousUser, FtpSecurity.Auto);
+        new("", FtpConnectionInfo.DefaultPort, AnonymousUser, FtpSecurityPolicy.Default);
 
     internal string Password => passwordBox.Text;
 
@@ -61,7 +61,9 @@ public partial class FtpConnectDialog : Form
         portBox.Value = Math.Clamp(saved.Port, portBox.Minimum, portBox.Maximum);
         userBox.Text = saved.User;
         passwordBox.Clear();
-        securityCombo.SelectedItem = securityCombo.Items.Cast<SecurityChoice>().First(choice => choice.Value == saved.Security);
+        // A connection saved by an earlier version may say Automatic: it is shown as what it is now, Explicit TLS
+        var security = FtpSecurityPolicy.Normalize(saved.Security);
+        securityCombo.SelectedItem = securityCombo.Items.Cast<SecurityChoice>().First(choice => choice.Value == security);
     }
 
     private void connectBtn_Click(object? sender, EventArgs e)
@@ -81,12 +83,19 @@ public partial class FtpConnectDialog : Form
             return;
         }
 
+        var security = ((SecurityChoice)securityCombo.SelectedItem!).Value;
+        // Plain FTP sends the user name, the password and every file in the clear. It is never the default and never silent:
+        // each connection that uses it has to be confirmed here (the answer is not remembered).
+        if (FtpSecurityPolicy.IsPlain(security)
+            && MessageBox.Show(this, Strings.FtpPlainWarning(host), Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+        {
+            securityCombo.Select();
+            return;
+        }
+
         string user = userBox.Text.Trim();
-        Connection = new FtpConnectionInfo(
-            host,
-            (int)portBox.Value,
-            user.Length == 0 ? AnonymousUser : user,
-            ((SecurityChoice)securityCombo.SelectedItem!).Value);
+        Connection = new FtpConnectionInfo(host, (int)portBox.Value, user.Length == 0 ? AnonymousUser : user, security);
         DialogResult = DialogResult.OK;
     }
 }
