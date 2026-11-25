@@ -66,6 +66,12 @@ src/sharpcommander/
 src/sharpcommander.tests/    tests of the parts that need neither Windows nor a server (xUnit, net10.0: `dotnet test` runs on Windows and Linux)
 ```
 
+## Verification
+
+On 2026-11-25, the Windows Forms target (`net10.0-windows`) built on Ubuntu 26.04 x64 with .NET SDK 10.0.115 and runtime 10.0.15 using `dotnet build src/sharpcommander.sln -p:EnableWindowsTargeting=true` (0 warnings, 0 errors). The `net10.0` security tests on the same machine passed 10/10. They cover the default Explicit TLS mode, mapping each saved choice to its intended FluentFTP mode, refusal to use FluentFTP's automatic plaintext fallback, normalization of legacy `Auto` settings, preservation of other settings, and the absence of a password field in saved connection metadata.
+
+This is a cross-target build from Linux; the application has not been run on Windows as part of this check. The security test project does not exercise a live FTP/FTPS server or the Windows confirmation dialogs.
+
 ## Adding a language
 
 1. Copy `Localization/Strings.en.resx` to `Localization/Strings.<culture>.resx` (for example `Strings.de.resx`) and translate the values.
