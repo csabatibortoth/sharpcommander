@@ -45,7 +45,6 @@ public partial class mainForm : Form, ILocalizable
         }
         split.Panel1.Controls.Add(LeftForm);
         split.Panel2.Controls.Add(RightForm);
-        split.Panel1MinSize = split.Panel2MinSize = 160;
         split.MouseDoubleClick += (_, e) =>
         {
             if (split.SplitterRectangle.Contains(e.Location))
@@ -55,7 +54,12 @@ public partial class mainForm : Form, ILocalizable
         };
         Controls.Add(split);
         split.BringToFront(); // docked last, so it fills what the menu, the tool bars and the status bar leave
-        Shown += (_, _) => CenterSplitter();
+        Shown += (_, _) =>
+        {
+            // The minimum sizes need the real width: on the 150 px a new SplitContainer has, 160 would be refused.
+            split.Panel1MinSize = split.Panel2MinSize = 160;
+            CenterSplitter();
+        };
         SetActivePanel(LeftForm);
         ApplyLocalization(); // the panels exist now
 
@@ -64,7 +68,15 @@ public partial class mainForm : Form, ILocalizable
         _ = RightForm.GoToLocalAsync(systemRoot);
     } //constructor of the main form
 
-    private void CenterSplitter() => split.SplitterDistance = Math.Max(split.Panel1MinSize, (split.Width - split.SplitterWidth) / 2);
+    private void CenterSplitter()
+    {
+        int half = (split.Width - split.SplitterWidth) / 2;
+        int most = split.Width - split.Panel2MinSize - split.SplitterWidth;
+        if (most >= split.Panel1MinSize)
+        {
+            split.SplitterDistance = Math.Clamp(half, split.Panel1MinSize, most);
+        }
+    }
 
     private void SetActivePanel(FilePanel panel)
     {
