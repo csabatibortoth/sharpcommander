@@ -17,9 +17,8 @@
   <PropertyGroup>
     <ApplicationVisualStyles>true</ApplicationVisualStyles>
     <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>
-    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
-    <!-- The forms were designed against the .NET Framework default font; keep it so layouts don't shift. -->
-    <ApplicationDefaultFont>Microsoft Sans Serif, 8.25pt</ApplicationDefaultFont>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- No ApplicationDefaultFont: the system font (Segoe UI), once, for every form. -->
   </PropertyGroup>
 
   <!-- Assembly metadata (replaces Properties\AssemblyInfo.cs). -->

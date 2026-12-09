@@ -64,13 +64,29 @@
   <data name="mainForm.ftpToolButton.ToolTip" xml:space="preserve"><value>Kapcsolódás FTP szerverhez / kapcsolat bontása</value></data>
   <data name="mainForm.newftpToolButton" xml:space="preserve"><value>Új FTP Kapcsolat létrehozása</value></data>
 
-  <!-- FileHandlerForm -->
-  <data name="FileHandlerForm.label1" xml:space="preserve"><value>Meghajtó jele:</value></data>
-  <data name="FileHandlerForm.nameCol" xml:space="preserve"><value>Név:</value></data>
-  <data name="FileHandlerForm.extensionCol" xml:space="preserve"><value>Kiterjesztés:</value></data>
-  <data name="FileHandlerForm.sizeCol" xml:space="preserve"><value>Méret: (Kb)</value></data>
-  <data name="FileHandlerForm.dateCol" xml:space="preserve"><value>Dátum:</value></data>
-  <data name="FileHandlerForm.fullPath" xml:space="preserve"><value>Teljes elérési út:</value></data>
+  <!-- File panels -->
+  <data name="Panel.Name" xml:space="preserve"><value>Név</value></data>
+  <data name="Panel.Ext" xml:space="preserve"><value>Kit.</value></data>
+  <data name="Panel.Size" xml:space="preserve"><value>Méret</value></data>
+  <data name="Panel.Modified" xml:space="preserve"><value>Módosítva</value></data>
+  <data name="Panel.Parent" xml:space="preserve"><value>..</value></data>
+  <data name="Panel.Location" xml:space="preserve"><value>Hely</value></data>
+  <data name="Panel.Back" xml:space="preserve"><value>Vissza</value></data>
+  <data name="Panel.Forward" xml:space="preserve"><value>Előre</value></data>
+  <data name="Panel.Up" xml:space="preserve"><value>Egy szinttel feljebb</value></data>
+  <data name="Panel.Path" xml:space="preserve"><value>Elérési út (Enter: ugrás, Esc: mégse)</value></data>
+  <data name="Panel.PathBar" xml:space="preserve"><value>Elérési út, kattintásra szerkeszthető (Ctrl+L)</value></data>
+  <data name="Panel.Files" xml:space="preserve"><value>Fájllista</value></data>
+  <data name="Panel.Home" xml:space="preserve"><value>Saját mappa</value></data>
+  <data name="Panel.Documents" xml:space="preserve"><value>Dokumentumok</value></data>
+  <data name="Panel.Ftp" xml:space="preserve"><value>FTP: {0}</value></data>
+  <data name="Panel.Free" xml:space="preserve"><value>{0} szabad, összesen {1}</value></data>
+  <data name="Panel.Encrypted" xml:space="preserve"><value>Titkosított kapcsolat: {0} · {1}</value></data>
+  <data name="Panel.NotEncrypted" xml:space="preserve"><value>NEM titkosított (sima FTP) · {0}</value></data>
+  <data name="Panel.Selected" xml:space="preserve"><value>{0} / {1} kijelölve · {2}</value></data>
+  <data name="Panel.Total" xml:space="preserve"><value>{0} elem · {1}</value></data>
+  <data name="Panel.SearchResults" xml:space="preserve"><value>Keresési találatok: {0} ({1})</value></data>
+  <data name="Panel.MoreFolders" xml:space="preserve"><value>A fölötte lévő mappák</value></data>
 
   <!-- BuiltInTextEditor -->
   <data name="BuiltInTextEditor.newToolStripButton" xml:space="preserve"><value>Ú&amp;j</value></data>

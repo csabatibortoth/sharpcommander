@@ -12,6 +12,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="..\sharpcommander\PanelText.cs" Link="linked\PanelText.cs" />
     <Compile Include="..\sharpcommander\FileSystems\FtpConnectionInfo.cs" Link="linked\FtpConnectionInfo.cs" />
     <Compile Include="..\sharpcommander\FileSystems\FtpSecurityPolicy.cs" Link="linked\FtpSecurityPolicy.cs" />
     <Compile Include="..\sharpcommander\FileSystems\IFileSystem.cs" Link="linked\IFileSystem.cs" />

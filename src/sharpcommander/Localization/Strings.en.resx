@@ -55,13 +55,29 @@
   <data name="mainForm.ftpToolButton.ToolTip" xml:space="preserve"><value>Connect to FTP server / disconnect</value></data>
   <data name="mainForm.newftpToolButton" xml:space="preserve"><value>Create new FTP connection</value></data>
 
-  <!-- FileHandlerForm -->
-  <data name="FileHandlerForm.label1" xml:space="preserve"><value>Drive letter:</value></data>
-  <data name="FileHandlerForm.nameCol" xml:space="preserve"><value>Name:</value></data>
-  <data name="FileHandlerForm.extensionCol" xml:space="preserve"><value>Extension:</value></data>
-  <data name="FileHandlerForm.sizeCol" xml:space="preserve"><value>Size: (Kb)</value></data>
-  <data name="FileHandlerForm.dateCol" xml:space="preserve"><value>Date:</value></data>
-  <data name="FileHandlerForm.fullPath" xml:space="preserve"><value>Full path:</value></data>
+  <!-- File panels -->
+  <data name="Panel.Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Panel.Ext" xml:space="preserve"><value>Ext</value></data>
+  <data name="Panel.Size" xml:space="preserve"><value>Size</value></data>
+  <data name="Panel.Modified" xml:space="preserve"><value>Modified</value></data>
+  <data name="Panel.Parent" xml:space="preserve"><value>..</value></data>
+  <data name="Panel.Location" xml:space="preserve"><value>Location</value></data>
+  <data name="Panel.Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Panel.Forward" xml:space="preserve"><value>Forward</value></data>
+  <data name="Panel.Up" xml:space="preserve"><value>Up one level</value></data>
+  <data name="Panel.Path" xml:space="preserve"><value>Path (Enter: go, Esc: cancel)</value></data>
+  <data name="Panel.PathBar" xml:space="preserve"><value>Path, click to edit (Ctrl+L)</value></data>
+  <data name="Panel.Files" xml:space="preserve"><value>File list</value></data>
+  <data name="Panel.Home" xml:space="preserve"><value>Home folder</value></data>
+  <data name="Panel.Documents" xml:space="preserve"><value>Documents</value></data>
+  <data name="Panel.Ftp" xml:space="preserve"><value>FTP: {0}</value></data>
+  <data name="Panel.Free" xml:space="preserve"><value>{0} free of {1}</value></data>
+  <data name="Panel.Encrypted" xml:space="preserve"><value>Encrypted connection: {0} · {1}</value></data>
+  <data name="Panel.NotEncrypted" xml:space="preserve"><value>NOT encrypted (plain FTP) · {0}</value></data>
+  <data name="Panel.Selected" xml:space="preserve"><value>{0} of {1} selected · {2}</value></data>
+  <data name="Panel.Total" xml:space="preserve"><value>{0} items · {1}</value></data>
+  <data name="Panel.SearchResults" xml:space="preserve"><value>Search results: {0} ({1})</value></data>
+  <data name="Panel.MoreFolders" xml:space="preserve"><value>The folders above</value></data>
 
   <!-- BuiltInTextEditor -->
   <data name="BuiltInTextEditor.newToolStripButton" xml:space="preserve"><value>&amp;New</value></data>

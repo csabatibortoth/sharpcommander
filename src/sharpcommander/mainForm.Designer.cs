@@ -116,7 +116,6 @@
             this.saveToolStripMenuItem,
             this.toolStripSeparator1,
             this.exitToolStripMenuItem});
-            this.fileToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.fileToolStripMenuItem.Image = global::sharpcommander.Properties.Resources.documents;
             this.fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             this.fileToolStripMenuItem.Size = new System.Drawing.Size(56, 20);
@@ -179,7 +178,6 @@
             this.pasteToolStripMenuItem,
             this.toolStripSeparator4,
             this.selectAllToolStripMenuItem});
-            this.editToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.editToolStripMenuItem.Image = global::sharpcommander.Properties.Resources.edit2;
             this.editToolStripMenuItem.Name = "editToolStripMenuItem";
             this.editToolStripMenuItem.Size = new System.Drawing.Size(96, 20);
@@ -248,7 +246,6 @@
             this.customizeToolStripMenuItem,
             this.optionsToolStripMenuItem});
             this.toolsToolStripMenuItem.Enabled = false;
-            this.toolsToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.toolsToolStripMenuItem.Image = global::sharpcommander.Properties.Resources.configure;
             this.toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
             this.toolsToolStripMenuItem.Size = new System.Drawing.Size(83, 20);
@@ -275,7 +272,6 @@
             this.searchToolStripMenuItem,
             this.toolStripSeparator5,
             this.aboutToolStripMenuItem});
-            this.helpToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.helpToolStripMenuItem.Image = global::sharpcommander.Properties.Resources.info;
             this.helpToolStripMenuItem.Name = "helpToolStripMenuItem";
             this.helpToolStripMenuItem.Size = new System.Drawing.Size(78, 20);
@@ -344,14 +340,12 @@
             // 
             // toolStripStatusLabel1
             // 
-            this.toolStripStatusLabel1.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
             this.toolStripStatusLabel1.Size = new System.Drawing.Size(64, 19);
             this.toolStripStatusLabel1.Text = "Folyamat: ";
             // 
             // toolStripStatusLabel2
             // 
-            this.toolStripStatusLabel2.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.toolStripStatusLabel2.Name = "toolStripStatusLabel2";
             this.toolStripStatusLabel2.Size = new System.Drawing.Size(16, 19);
             this.toolStripStatusLabel2.Text = "...";
@@ -385,7 +379,6 @@
             // 
             // newToolStripButton
             // 
-            this.newToolStripButton.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.newToolStripButton.Image = global::sharpcommander.Properties.Resources.add_folder;
             this.newToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.newToolStripButton.Name = "newToolStripButton";
@@ -395,7 +388,6 @@
             // 
             // saveToolStripButton
             // 
-            this.saveToolStripButton.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.saveToolStripButton.Image = global::sharpcommander.Properties.Resources.copy;
             this.saveToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.saveToolStripButton.Name = "saveToolStripButton";
@@ -405,7 +397,6 @@
             // 
             // cutToolStripButton
             // 
-            this.cutToolStripButton.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.cutToolStripButton.Image = global::sharpcommander.Properties.Resources.cut;
             this.cutToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.cutToolStripButton.Name = "cutToolStripButton";
@@ -415,7 +406,6 @@
             // 
             // toolStripDeleteButton
             // 
-            this.toolStripDeleteButton.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.toolStripDeleteButton.Image = global::sharpcommander.Properties.Resources.delete;
             this.toolStripDeleteButton.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripDeleteButton.Name = "toolStripDeleteButton";
@@ -425,7 +415,6 @@
             // 
             // toolStripRenameButton
             // 
-            this.toolStripRenameButton.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.toolStripRenameButton.Image = global::sharpcommander.Properties.Resources.edit;
             this.toolStripRenameButton.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripRenameButton.Name = "toolStripRenameButton";
@@ -435,7 +424,6 @@
             // 
             // toolStripEditButton
             // 
-            this.toolStripEditButton.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.toolStripEditButton.Image = global::sharpcommander.Properties.Resources.style_file;
             this.toolStripEditButton.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripEditButton.Name = "toolStripEditButton";
@@ -450,7 +438,6 @@
             // 
             // searhToolStripButton
             // 
-            this.searhToolStripButton.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.searhToolStripButton.Image = global::sharpcommander.Properties.Resources.search;
             this.searhToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.searhToolStripButton.Name = "searhToolStripButton";
@@ -460,7 +447,6 @@
             // 
             // toolStripLabel3
             // 
-            this.toolStripLabel3.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.toolStripLabel3.Name = "toolStripLabel3";
             this.toolStripLabel3.Size = new System.Drawing.Size(67, 22);
             this.toolStripLabel3.Text = "Keresendő:";
@@ -468,7 +454,6 @@
             // toolStripTextBox1
             // 
             this.toolStripTextBox1.BackColor = System.Drawing.SystemColors.ControlDark;
-            this.toolStripTextBox1.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.toolStripTextBox1.ForeColor = System.Drawing.SystemColors.WindowText;
             this.toolStripTextBox1.Name = "toolStripTextBox1";
             this.toolStripTextBox1.Size = new System.Drawing.Size(291, 25);
@@ -506,7 +491,6 @@
             // refreshToolButton
             // 
             this.refreshToolButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.refreshToolButton.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.refreshToolButton.Image = global::sharpcommander.Properties.Resources.refresh;
             this.refreshToolButton.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.refreshToolButton.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -524,7 +508,6 @@
             // compressToolButton
             // 
             this.compressToolButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.compressToolButton.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.compressToolButton.Image = global::sharpcommander.Properties.Resources.pack;
             this.compressToolButton.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.compressToolButton.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -537,7 +520,6 @@
             // decompressToolButton
             // 
             this.decompressToolButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.decompressToolButton.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.decompressToolButton.Image = global::sharpcommander.Properties.Resources.depack;
             this.decompressToolButton.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.decompressToolButton.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -555,7 +537,6 @@
             // ftpToolButton
             // 
             this.ftpToolButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ftpToolButton.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.ftpToolButton.Image = global::sharpcommander.Properties.Resources.networkdrive;
             this.ftpToolButton.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.ftpToolButton.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -568,7 +549,6 @@
             // newftpToolButton
             // 
             this.newftpToolButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.newftpToolButton.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.newftpToolButton.Image = global::sharpcommander.Properties.Resources.network;
             this.newftpToolButton.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.newftpToolButton.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -617,9 +597,7 @@
             this.Controls.Add(this.mainStatusStrip);
             this.Controls.Add(this.mainMenu);
             this.DoubleBuffered = true;
-            this.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.IsMdiContainer = true;
             this.MainMenuStrip = this.mainMenu;
             this.Name = "mainForm";
             this.Text = "Sharp Commander";

@@ -18,8 +18,10 @@ public partial class mainForm : Form, ILocalizable
 
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(30) };
 
-    private readonly FileHandlerForm LeftForm; //Left listview
-    private readonly FileHandlerForm RightForm; //Right listview
+    private readonly FilePanel LeftForm; //Left panel
+    private readonly FilePanel RightForm; //Right panel
+    private readonly SplitContainer split = new() { Dock = DockStyle.Fill };
+    private FilePanel activePanel;
 
     private readonly string productName; // window caption as designed, without the version
     private readonly ToolStripMenuItem languageMenu = new() { Name = "languageToolStripMenuItem" };
@@ -32,20 +34,44 @@ public partial class mainForm : Form, ILocalizable
         WireCommands();
         Localizer.Localize(this);
 
-        /*Here is the initialization of the listviews*/
-        LeftForm = new FileHandlerForm();
-        RightForm = new FileHandlerForm();
+        // Two panels in one window, with a splitter between them (a double click on it makes them equal).
+        LeftForm = new FilePanel { Dock = DockStyle.Fill };
+        RightForm = new FilePanel { Dock = DockStyle.Fill };
+        activePanel = LeftForm;
+        foreach (FilePanel panel in new[] { LeftForm, RightForm })
+        {
+            panel.Activated += (_, _) => SetActivePanel(panel);
+            panel.ConnectRequested += connection => ConnectFtp(startBlank: false, connection);
+        }
+        split.Panel1.Controls.Add(LeftForm);
+        split.Panel2.Controls.Add(RightForm);
+        split.Panel1MinSize = split.Panel2MinSize = 160;
+        split.MouseDoubleClick += (_, e) =>
+        {
+            if (split.SplitterRectangle.Contains(e.Location))
+            {
+                CenterSplitter();
+            }
+        };
+        Controls.Add(split);
+        split.BringToFront(); // docked last, so it fills what the menu, the tool bars and the status bar leave
+        Shown += (_, _) => CenterSplitter();
+        SetActivePanel(LeftForm);
+        ApplyLocalization(); // the panels exist now
 
-        LeftForm.MdiParent = this;
-        RightForm.MdiParent = this;
-
-        LeftForm.Width = (Width - 20) / 2;
-        RightForm.Width = (Width - 20) / 2;
-        LeftForm.Dock = DockStyle.Left;
-        RightForm.Dock = DockStyle.Right;
-        LeftForm.Show();
-        RightForm.Show();
+        string systemRoot = Path.GetPathRoot(Environment.SystemDirectory) ?? @"C:\";
+        _ = LeftForm.GoToLocalAsync(systemRoot);
+        _ = RightForm.GoToLocalAsync(systemRoot);
     } //constructor of the main form
+
+    private void CenterSplitter() => split.SplitterDistance = Math.Max(split.Panel1MinSize, (split.Width - split.SplitterWidth) / 2);
+
+    private void SetActivePanel(FilePanel panel)
+    {
+        activePanel = panel;
+        LeftForm.SetActive(panel == LeftForm);
+        RightForm.SetActive(panel == RightForm);
+    }
 
     /// <summary>Connects the commands that have no handler assigned in the designer.</summary>
     private void WireCommands()
@@ -78,7 +104,6 @@ public partial class mainForm : Form, ILocalizable
     /// <summary>Adds the language menu: "system default" plus one entry per available translation.</summary>
     private void BuildLanguageMenu()
     {
-        languageMenu.Font = helpToolStripMenuItem.Font;
         languageMenu.Image = Properties.Resources.configure;
 
         languageMenu.DropDownItems.Add(new ToolStripMenuItem { Name = "systemLanguageToolStripMenuItem" });
@@ -99,8 +124,12 @@ public partial class mainForm : Form, ILocalizable
         mainMenu.Items.Insert(mainMenu.Items.IndexOf(helpToolStripMenuItem), languageMenu);
     }
 
-    void ILocalizable.ApplyLocalization()
+    void ILocalizable.ApplyLocalization() => ApplyLocalization();
+
+    private void ApplyLocalization()
     {
+        LeftForm?.ApplyLocalization();
+        RightForm?.ApplyLocalization();
         Text = $"{productName} {ProductVersion} BETA";
         toolStripTextBox1.Text = Strings.SearchPrompt;
         saveDownloaded.Filter = Strings.ZipFilter;
@@ -116,10 +145,10 @@ public partial class mainForm : Form, ILocalizable
     #region Panels
 
     /// <summary>The focused file panel, if any.</summary>
-    private FileHandlerForm? ActivePanel => ActiveMdiChild as FileHandlerForm;
+    private FilePanel? ActivePanel => activePanel;
 
     /// <summary>Resolves the focused file panel and the opposite one.</summary>
-    private bool TryGetPanels([NotNullWhen(true)] out FileHandlerForm? active, [NotNullWhen(true)] out FileHandlerForm? other)
+    private bool TryGetPanels([NotNullWhen(true)] out FilePanel? active, [NotNullWhen(true)] out FilePanel? other)
     {
         active = ActivePanel;
         other = active is null ? null : active == LeftForm ? RightForm : LeftForm;
@@ -128,8 +157,8 @@ public partial class mainForm : Form, ILocalizable
 
     /// <summary>Like <see cref="TryGetPanels"/>, and also fetches the items to work on; tells the user if there are none.</summary>
     private bool TryGetSelection(
-        [NotNullWhen(true)] out FileHandlerForm? active,
-        [NotNullWhen(true)] out FileHandlerForm? other,
+        [NotNullWhen(true)] out FilePanel? active,
+        [NotNullWhen(true)] out FilePanel? other,
         out IReadOnlyList<FileEntry> items)
     {
         items = [];
@@ -154,7 +183,7 @@ public partial class mainForm : Form, ILocalizable
     }
 
     /// <summary>Lets the user confirm or change the target folder (a path in the other panel's file system).</summary>
-    private string? AskTargetFolder(IReadOnlyList<FileEntry> items, FileHandlerForm targetPanel)
+    private string? AskTargetFolder(IReadOnlyList<FileEntry> items, FilePanel targetPanel)
     {
         using var dialog = new PathVerifyForm([.. items.Select(item => item.FullPath)], targetPanel.CurrentPath);
         if (dialog.ShowDialog(this) != DialogResult.OK)
@@ -493,14 +522,14 @@ public partial class mainForm : Form, ILocalizable
     #region FTP
 
     /// <summary>Asks for the connection details and shows the server in the active panel.</summary>
-    private async void ConnectFtp(bool startBlank)
+    private async void ConnectFtp(bool startBlank, FtpConnectionInfo? preselect = null)
     {
         if (ActivePanel is not { } active)
         {
             return;
         }
 
-        using var dialog = new FtpConnectDialog(startBlank);
+        using var dialog = new FtpConnectDialog(startBlank, preselect);
         if (dialog.ShowDialog(this) != DialogResult.OK)
         {
             return;
@@ -656,22 +685,6 @@ public partial class mainForm : Form, ILocalizable
     #endregion
 
     #region FormHandling //window reszie
-
-    protected override void OnResize(EventArgs e)
-    {
-        base.OnResize(e);
-
-        // Also raised from InitializeComponent(), before the panels exist.
-        if (LeftForm is null || RightForm is null)
-        {
-            return;
-        }
-
-        LeftForm.Width = (Width - 20) / 2;
-        RightForm.Width = (Width - 20) / 2;
-        LeftForm.Invalidate();
-        RightForm.Invalidate();
-    }
 
     protected override void OnFormClosed(FormClosedEventArgs e)
     {

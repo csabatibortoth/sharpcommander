@@ -14,7 +14,8 @@ public partial class FtpConnectDialog : Form
     }
 
     /// <param name="startBlank">True to enter a new connection; false to start from the most recently used one.</param>
-    public FtpConnectDialog(bool startBlank)
+    /// <param name="preselect">A saved connection to start from, instead of the most recent one.</param>
+    internal FtpConnectDialog(bool startBlank, FtpConnectionInfo? preselect = null)
     {
         InitializeComponent();
         Localizer.Localize(this);
@@ -30,7 +31,11 @@ public partial class FtpConnectDialog : Form
 
         savedCombo.Items.AddRange([.. AppSettings.Current.FtpConnections]);
         savedCombo.Enabled = savedCombo.Items.Count > 0;
-        if (!startBlank && savedCombo.Items.Count > 0)
+        if (preselect is not null && savedCombo.Items.Cast<FtpConnectionInfo>().ToList().FindIndex(preselect.IsSameServer) is >= 0 and var index)
+        {
+            savedCombo.SelectedIndex = index; // fills the fields
+        }
+        else if (!startBlank && savedCombo.Items.Count > 0)
         {
             savedCombo.SelectedIndex = 0; // fills the fields
         }

@@ -59,4 +59,27 @@ internal static class Strings
     public static string EditorUntitled => Localizer.Get("Editor.Untitled");
     public static string EditorSaveChanges(string document) => Localizer.Format("Editor.SaveChanges", document);
     public static string EditorFilter => Localizer.Get("Editor.Filter");
+
+    public static string PanelName => Localizer.Get("Panel.Name");
+    public static string PanelExt => Localizer.Get("Panel.Ext");
+    public static string PanelSize => Localizer.Get("Panel.Size");
+    public static string PanelModified => Localizer.Get("Panel.Modified");
+    public static string PanelParent => Localizer.Get("Panel.Parent");
+    public static string PanelLocation => Localizer.Get("Panel.Location");
+    public static string PanelBack => Localizer.Get("Panel.Back");
+    public static string PanelForward => Localizer.Get("Panel.Forward");
+    public static string PanelUp => Localizer.Get("Panel.Up");
+    public static string PanelPath => Localizer.Get("Panel.Path");
+    public static string PanelPathBar => Localizer.Get("Panel.PathBar");
+    public static string PanelFiles => Localizer.Get("Panel.Files");
+    public static string PanelHome => Localizer.Get("Panel.Home");
+    public static string PanelDocuments => Localizer.Get("Panel.Documents");
+    public static string PanelFtp(string connection) => Localizer.Format("Panel.Ftp", connection);
+    public static string PanelFree(string free, string total) => Localizer.Format("Panel.Free", free, total);
+    public static string PanelEncrypted(string mode, string user) => Localizer.Format("Panel.Encrypted", mode, user);
+    public static string PanelNotEncrypted(string user) => Localizer.Format("Panel.NotEncrypted", user);
+    public static string PanelSelected(int selected, int total, string size) => Localizer.Format("Panel.Selected", selected, total, size);
+    public static string PanelTotal(int total, string size) => Localizer.Format("Panel.Total", total, size);
+    public static string PanelSearchResults(string pattern, int count) => Localizer.Format("Panel.SearchResults", pattern, count);
+    public static string PanelMoreFolders => Localizer.Get("Panel.MoreFolders");
 }
