@@ -485,11 +485,14 @@ internal sealed class FilePanel : UserControl
 
     #region Header and status
 
+    /// <summary>The folder above the current one; null for a root, and before the first folder has been loaded (empty path).</summary>
+    private string? ParentOfCurrent() => currentPath.Length == 0 ? null : fileSystem.GetParent(currentPath);
+
     private void UpdateButtons()
     {
         backButton.Enabled = history.CanGoBack;
         forwardButton.Enabled = history.CanGoForward;
-        upButton.Enabled = fileSystem.GetParent(currentPath) is not null;
+        upButton.Enabled = ParentOfCurrent() is not null;
     }
 
     /// <summary>The second header line: free space of a local disk, or the lock and the encryption of a server.</summary>
@@ -755,7 +758,7 @@ internal sealed class FilePanel : UserControl
         {
             await RefreshAsync();
         }
-        else if (fileSystem.GetParent(currentPath) is { } parent)
+        else if (ParentOfCurrent() is { } parent)
         {
             await NavigateAsync(parent);
         }
